@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tek_dpo3012"
+version = "0.1.0"
+description = "Python driver for the Tektronix DPO 3012 (and related MSO/DPO 3000 series) oscilloscopes, with an in-memory dummy backend for hardware-free testing."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Matthew D. Ward" }]
+license = { text = "MIT" }
+keywords = [
+    "tektronix",
+    "oscilloscope",
+    "dpo3012",
+    "scpi",
+    "pyvisa",
+    "instrument-control",
+    "test-and-measurement",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.20"]
+
+[project.optional-dependencies]
+visa = ["pyvisa>=1.13", "pyvisa-py>=0.7"]
+test = ["pytest>=7"]
+plot = ["matplotlib>=3.5"]
+
+[project.urls]
+Homepage = "https://github.com/MatthewDWard/Tek-DPO-3012"
+Repository = "https://github.com/MatthewDWard/Tek-DPO-3012"
+Issues = "https://github.com/MatthewDWard/Tek-DPO-3012/issues"
+
+[tool.setuptools]
+py-modules = ["tek_dpo3012"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_tek_dpo3012.py"]
